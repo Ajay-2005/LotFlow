@@ -1,7 +1,11 @@
-package com.example.demo.model;
+package com.example.demo.parking.model;
 
-import lombok.*;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -25,8 +29,10 @@ public class ParkingLot {
     @Column(nullable = false)
     private Integer totalSlots;
 
+    @Builder.Default
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
+
 
     @OneToMany(mappedBy = "lot")
     private List<Slot> slots;

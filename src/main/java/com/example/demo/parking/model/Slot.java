@@ -1,7 +1,11 @@
-package com.example.demo.model;
+package com.example.demo.parking.model;
 
-import lombok.*;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import com.example.demo.booking.model.Booking;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -27,6 +31,7 @@ public class Slot {
     @Column(nullable = false)
     private SlotStatus status;
 
+    @Builder.Default
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 

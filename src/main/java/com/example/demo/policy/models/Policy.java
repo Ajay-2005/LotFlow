@@ -1,7 +1,13 @@
-package com.example.demo.model;
+package com.example.demo.policy.models;
 
-import lombok.*;
+import com.example.demo.booking.model.Booking;
+import com.example.demo.violation.model.Violation;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -28,6 +34,7 @@ public class Policy {
     @Column(nullable = false)
     private Integer maxOverstay;
 
+    @Builder.Default
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 

@@ -1,6 +1,14 @@
-package com.example.demo.model;
-import lombok.*;
+package com.example.demo.parking.model;
+
+import com.example.demo.booking.model.Booking;
+import com.example.demo.vehicle.model.Vehicle;
+import com.example.demo.payment.model.Payment;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -27,6 +35,7 @@ public class ParkingSession {
 
     private LocalDateTime exitTime;
 
+    @Builder.Default
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 

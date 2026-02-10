@@ -1,8 +1,16 @@
-package com.example.demo.model;
+package com.example.demo.violation.model;
 
-import lombok.*;
+import com.example.demo.vehicle.model.Vehicle;
+import com.example.demo.policy.models.Policy;
+import com.example.demo.auth.model.User;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
+
 
 @Entity
 @Table(name = "violation")
@@ -30,6 +38,7 @@ public class Violation {
     @Column(nullable = false)
     private Long penaltyAmount;
 
+    @Builder.Default
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 }

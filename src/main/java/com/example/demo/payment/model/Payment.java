@@ -1,7 +1,14 @@
-package com.example.demo.model;
+package com.example.demo.payment.model;
 
-import lombok.*;
+import com.example.demo.booking.model.Booking;
+import com.example.demo.parking.model.ParkingSession;
+import com.example.demo.booking.model.Booking;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -33,10 +40,12 @@ public class Payment {
     @Column(length = 30)
     private String paymentMethod;
 
-    @Column(nullable = false)
+    @Builder.Default
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    @Column(nullable = false)
+    @Builder.Default
+    @Column(nullable = false, updatable = false)
     private LocalDateTime updatedAt = LocalDateTime.now();
 
     public enum PaymentStatus {
