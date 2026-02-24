@@ -2,7 +2,6 @@ package com.example.demo.payment.model;
 
 import com.example.demo.booking.model.Booking;
 import com.example.demo.parking.model.ParkingSession;
-import com.example.demo.booking.model.Booking;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
