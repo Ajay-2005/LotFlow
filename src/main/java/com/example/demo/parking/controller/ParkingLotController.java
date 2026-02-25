@@ -23,4 +23,32 @@ public class ParkingLotController {
         LotResponseDTO response = parkingLotService.createLot(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+    @GetMapping
+    public ResponseEntity<?> getAllLots() {
+        return ResponseEntity.ok(parkingLotService.getAllLots());
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getLotById(@PathVariable Long id) {
+        return ResponseEntity.ok(parkingLotService.getLotById(id));
+    }
+    @GetMapping("/name/{name}")
+    public ResponseEntity<?> getLotByName(@PathVariable String name) {
+        return ResponseEntity.ok(parkingLotService.getLotByName(name));
+    }
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<?> deleteLot(@PathVariable Long id) {
+        parkingLotService.deleteLot(id);
+        return ResponseEntity.noContent().build();
+    }
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<LotResponseDTO> updateLot(
+            @PathVariable Long id,
+            @Valid @RequestBody LotCreationDTO request) {
+        LotResponseDTO response = parkingLotService.updateLot(id, request);
+        return ResponseEntity.ok(response);
+    }
 }
+
+

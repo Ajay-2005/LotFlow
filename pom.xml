@@ -132,9 +132,9 @@
                 <groupId>org.flywaydb</groupId>
                 <artifactId>flyway-maven-plugin</artifactId>
                 <configuration>
-                    <url>jdbc:postgresql://localhost:5432/your_db_name</url>
-                    <user>your_username</user>
-                    <password>your_password</password>
+                    <url>jdbc:postgresql://localhost:5432/parking_lot</url>
+                    <user>postgres</user>
+                    <password>maddy</password>
                 </configuration>
                 <dependencies>
                     <dependency>

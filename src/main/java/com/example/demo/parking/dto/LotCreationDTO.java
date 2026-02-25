@@ -9,6 +9,8 @@ public class LotCreationDTO {
     private String name;
     @NotBlank
     private String location;
-    private int totalSlots;
+    private int standardSlots;
+    private int bikeSlots;
+    private int evSlots;
 }
 
