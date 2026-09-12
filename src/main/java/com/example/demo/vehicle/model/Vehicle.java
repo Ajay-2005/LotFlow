@@ -1,8 +1,6 @@
 package com.example.demo.vehicle.model;
 
 import com.example.demo.auth.model.User;
-import com.example.demo.booking.model.Booking;
-import com.example.demo.parking.model.ParkingSession;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -10,7 +8,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
 @Table(name = "vehicle", uniqueConstraints = @UniqueConstraint(columnNames = "vehicle_number"))
@@ -37,10 +34,6 @@ public class Vehicle {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    @OneToMany(mappedBy = "vehicle")
-    private List<Booking> bookings;
 
-    @OneToMany(mappedBy = "vehicle")
-    private List<ParkingSession> sessions;
 }
 

@@ -5,9 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import com.example.demo.booking.model.Booking;
 import java.time.LocalDateTime;
-import java.util.List;
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -44,8 +42,6 @@ public class Slot {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    @OneToMany(mappedBy = "slot")
-    private List<Booking> bookings;
 
     public enum SlotStatus {
         FREE, RESERVED, OCCUPIED
